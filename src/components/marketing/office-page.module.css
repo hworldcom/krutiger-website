@@ -1,0 +1,647 @@
+.page {
+  --kt-bg: #0a0a0a;
+  --kt-panel: #131313;
+  --kt-line: #292929;
+  --kt-orange: #f97500;
+  --kt-text: #f4f4f4;
+  --kt-muted: #ccc;
+  color: var(--kt-text);
+  font-family: var(--font-body), Arial, sans-serif;
+  background: transparent;
+}
+.page * {
+  box-sizing: border-box;
+}
+.page .canvas {
+  background: var(--kt-bg);
+}
+.page p,
+.page h1,
+.page h2,
+.page h3 {
+  margin: 0;
+}
+.page button,
+.page a {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.page .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 5%;
+  border-bottom: 1px solid var(--kt-line);
+}
+.page .logo {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.page .logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+.page .wordmark {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+.page .wordmark small {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  margin-top: 9px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 400;
+}
+.page .languages {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.page .languages a {
+  min-width: 34px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--kt-text);
+  font-weight: 600;
+  font-size: 14px;
+}
+.page .languages a[aria-current="page"] {
+  color: var(--kt-orange);
+}
+.page .hero {
+  display: grid;
+  grid-template-columns: 56.5% 43.5%;
+}
+.page .heroCopy {
+  padding: 58px 8.85% 56px;
+  align-self: center;
+}
+.page .eyebrow {
+  font-family: var(--font-heading), sans-serif;
+  color: var(--kt-orange);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.page h1 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(44px, 6.1vw, 78px);
+  line-height: 0.96;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.8px;
+  margin-top: 27px;
+}
+.page h1 em {
+  display: block;
+  color: var(--kt-orange);
+  font-style: normal;
+}
+.page .lead {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--kt-muted);
+  margin-top: 22px;
+  max-width: 540px;
+  font-weight: 500;
+}
+.page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.page .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--kt-orange);
+  border-radius: 0;
+  padding: 16px 22px;
+  min-height: 56px;
+  background: var(--kt-orange);
+  color: #090909;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 20px;
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+}
+.page .button:hover {
+  background: #ff8b24;
+}
+.page .button.secondary {
+  color: var(--kt-text);
+  background: transparent;
+  border-width: 2px;
+}
+.page .button.secondary:hover {
+  background: #24190f;
+}
+.page .location {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--kt-muted);
+  margin-top: 24px;
+}
+.page .location svg {
+  width: 16px;
+  height: 16px;
+}
+.page .heroMedia {
+  position: relative;
+  min-width: 0;
+  min-height: 530px;
+  overflow: hidden;
+}
+.page .heroMedia > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.page .caption {
+  position: absolute;
+  right: 25px;
+  bottom: 24px;
+  text-align: right;
+  text-transform: uppercase;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px #000;
+}
+.page .caption small {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+.page .ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 22px 5%;
+  border-top: 1px solid var(--kt-line);
+  border-bottom: 1px solid #4b2d13;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.page .ribbon strong {
+  font-weight: 700;
+  color: var(--kt-orange);
+}
+.page .section {
+  padding: 72px 5%;
+}
+.page h2 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 14px;
+  letter-spacing: -0.3px;
+}
+.page h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.page .introGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.page .body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--kt-muted);
+}
+.page .introGrid > .body {
+  padding-top: 2px;
+}
+.page .trainingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 27px;
+  margin-top: 32px;
+  padding-top: 34px;
+  border-top: 1px solid var(--kt-line);
+}
+.page .trainingGrid svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: var(--kt-orange);
+  stroke-width: 1.7;
+  margin-bottom: 24px;
+}
+.page .trainingGrid p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--kt-muted);
+}
+.page .openGym {
+  border-top: 1px solid var(--kt-line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.page .openGym .body {
+  margin-top: 19px;
+}
+.page .openCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.page .openCard {
+  padding: 28px 24px;
+  border: 1px solid var(--kt-line);
+  background: var(--kt-panel);
+}
+.page .openCard h3 {
+  font-size: 22px;
+}
+.page .openCard p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--kt-muted);
+  margin-top: 12px;
+}
+.page .membership {
+  border-block: 1px solid var(--kt-line);
+  background: var(--kt-panel);
+}
+.page .membership .body {
+  margin-top: 18px;
+  max-width: 485px;
+}
+.page .included {
+  padding-left: 10px;
+}
+.page .included ul {
+  display: grid;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.page .included li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.page .included li svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 18px;
+  color: var(--kt-orange);
+}
+.page .included li strong {
+  font-weight: 600;
+}
+.page .pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 42px;
+}
+.page .plan {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #573516;
+  padding: 28px 24px;
+  background: #0e0e0e;
+}
+.page .plan .eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+.page .plan h3 {
+  font-size: 40px;
+  margin-top: 18px;
+}
+.page .planSubtitle {
+  font-size: 14px;
+  margin-top: 6px;
+  color: var(--kt-muted);
+}
+.page .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding: 30px 0;
+  margin-top: 26px;
+  border-block: 1px solid var(--kt-line);
+}
+.page .price strong {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+}
+.page .price span {
+  font-size: 14px;
+  color: var(--kt-muted);
+}
+.page .plan .button {
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px 8px;
+  min-height: 50px;
+  font-size: 19px;
+}
+.page .checkoutNote {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #aaa;
+  margin-top: 20px;
+}
+.page .regular {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid var(--kt-line);
+  background: #0e0e0e;
+  padding: 24px 28px;
+  margin-top: 30px;
+}
+.page .regular p {
+  color: var(--kt-muted);
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.page .regular .button {
+  flex-shrink: 0;
+}
+.page .contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 52px 5%;
+}
+.page .contact h3 {
+  font-size: 28px;
+}
+.page .contact p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--kt-muted);
+  margin-top: 10px;
+}
+.page .contactActions {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.page .email {
+  color: var(--kt-orange);
+  font-size: 16px;
+  text-underline-offset: 3px;
+}
+.page .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--kt-line);
+  padding: 24px 5% 72px;
+  color: #aaa;
+  font-size: 13px;
+}
+.page .legal {
+  display: flex;
+  gap: 24px;
+}
+.page .legal a {
+  color: inherit;
+  text-decoration: none;
+}
+@media (min-width: 681px) and (max-width: 1050px) {
+  .page .heroCopy {
+    padding-block: 42px;
+  }
+  .page .lead {
+    font-size: 16px;
+  }
+  .page .button {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+  .page .pricingGrid {
+    gap: 12px;
+  }
+  .page .plan {
+    padding: 24px 17px;
+  }
+  .page .plan h3 {
+    font-size: 28px;
+  }
+  .page .planSubtitle {
+    font-size: 12px;
+  }
+  .page .trainingGrid {
+    gap: 20px;
+  }
+  .page .trainingGrid h3 {
+    font-size: 17px;
+  }
+  .page .openGym {
+    gap: 28px;
+  }
+  .page .openCard {
+    padding: 24px 18px;
+  }
+  .page .regular {
+    align-items: flex-start;
+  }
+  .page .contact {
+    align-items: flex-start;
+  }
+  .page .contactActions {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 680px) {
+  .page .header {
+    padding: 17px 22px;
+  }
+  .page .hero {
+    grid-template-columns: 1fr;
+  }
+  .page .heroCopy {
+    padding: 40px 24px;
+  }
+  .page h1 {
+    font-size: clamp(42px, 10.7vw, 70px);
+  }
+  .page .lead {
+    font-size: 16px;
+  }
+  .page .actions {
+    gap: 10px;
+  }
+  .page .button {
+    font-size: 19px;
+    padding: 14px 18px;
+  }
+  .page .heroMedia {
+    min-height: 0;
+    aspect-ratio: 1.25;
+  }
+  .page .ribbon {
+    padding: 20px 24px;
+    font-size: 12px;
+  }
+  .page .section {
+    padding: 44px 24px;
+  }
+  .page h2 {
+    font-size: 36px;
+  }
+  .page .introGrid,
+  .page .openGym {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .page .trainingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .page .trainingGrid svg {
+    margin-bottom: 16px;
+  }
+  .page .trainingGrid h3 {
+    font-size: 23px;
+  }
+  .page .trainingGrid p {
+    font-size: 15px;
+  }
+  .page .openCard {
+    padding: 23px 18px;
+  }
+  .page .openCard h3 {
+    font-size: 22px;
+  }
+  .page .included {
+    padding: 0;
+  }
+  .page .pricingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .page .plan {
+    padding: 24px 18px;
+  }
+  .page .plan h3 {
+    font-size: 34px;
+  }
+  .page .planSubtitle {
+    line-height: 1.5;
+  }
+  .page .price {
+    padding: 22px 0;
+  }
+  .page .regular {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+  .page .regular .button {
+    max-width: 100%;
+  }
+  .page .contact {
+    padding: 38px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page .contactActions {
+    gap: 22px;
+  }
+  .page .footer {
+    padding: 24px 24px 40px;
+  }
+}
+@media (max-width: 399px) {
+  .page .header {
+    padding-inline: 16px;
+  }
+  .page .logo {
+    gap: 10px;
+  }
+  .page .logo img {
+    width: 40px;
+    height: 40px;
+  }
+  .page .wordmark {
+    font-size: 24px;
+  }
+  .page .wordmark small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .page .trainingGrid,
+  .page .pricingGrid,
+  .page .openCards {
+    grid-template-columns: 1fr;
+  }
+  .page .plan h3 {
+    font-size: 32px;
+  }
+}
+
+.page .languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.page h1,
+.page h2 {
+  white-space: pre-line;
+}
+.page .canvas {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.page .languages {
+  flex-shrink: 0;
+}

@@ -71,3 +71,5 @@ yarn-error.log*
 # AI tools
 AGENTS.md
 CLAUDE.md
+.vercel
+.env*.local
