@@ -7,12 +7,32 @@ export type OfficeMembership = Readonly<{
 }>;
 
 // Campaign-only prices approved for office outreach. These do not belong in
-// the public pricing catalogue. Add the verified bsport URLs here when supplied.
+// the public pricing catalogue. Dedicated bsport URLs supplied by the gym.
 export const officeMemberships: readonly OfficeMembership[] = [
-  { durationMonths: 24, monthlyPrice: 69 },
-  { durationMonths: 12, monthlyPrice: 79 },
-  { durationMonths: 6, monthlyPrice: 89 },
-  { durationMonths: 3, monthlyPrice: 99 },
+  {
+    durationMonths: 24,
+    monthlyPrice: 69,
+    checkoutUrl:
+      "https://backoffice.bsport.io/checkout/6720/subscription/56149?force=true",
+  },
+  {
+    durationMonths: 12,
+    monthlyPrice: 79,
+    checkoutUrl:
+      "https://backoffice.bsport.io/checkout/6720/subscription/56148?force=true",
+  },
+  {
+    durationMonths: 6,
+    monthlyPrice: 89,
+    checkoutUrl:
+      "https://backoffice.bsport.io/checkout/6720/subscription/56147?force=true",
+  },
+  {
+    durationMonths: 3,
+    monthlyPrice: 99,
+    checkoutUrl:
+      "https://backoffice.bsport.io/checkout/6720/subscription/56146?force=true",
+  },
 ];
 
 export function getOfficeEnquiryHref(

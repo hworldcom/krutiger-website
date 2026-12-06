@@ -9,7 +9,7 @@ import { officeMemberships } from "@/lib/bsport/office-memberships";
 
 import { OfficePage } from "./office-page";
 
-function renderOffice(locale: Locale, configured = false) {
+function renderOffice(locale: Locale, configured = true) {
   return new DOMParser().parseFromString(
     renderToStaticMarkup(
       <OfficePage
@@ -17,12 +17,7 @@ function renderOffice(locale: Locale, configured = false) {
         locale={locale}
         memberships={officeMemberships.map((plan) => ({
           ...plan,
-          ...(configured
-            ? {
-                checkoutUrl:
-                  `https://backoffice.bsport.io/checkout/6720/subscription/${900000 + plan.durationMonths}?force=true` as const,
-              }
-            : {}),
+          checkoutUrl: configured ? plan.checkoutUrl : undefined,
         }))}
       />,
     ),
@@ -34,7 +29,7 @@ describe("office campaign", () => {
   it.each(["de", "en"] as const)(
     "offers a term-specific enquiry for all four %s plans until bsport URLs arrive",
     (locale) => {
-      const document = renderOffice(locale);
+      const document = renderOffice(locale, false);
       const copy = getOfficeContent(locale);
       const cards = [...document.querySelectorAll("article")];
       expect(cards).toHaveLength(4);
@@ -74,16 +69,31 @@ describe("office campaign", () => {
     },
   );
 
-  it("uses each verified checkout URL when configured, with no enquiry fallback", () => {
-    const document = renderOffice("en", true);
-    for (const plan of officeMemberships) {
-      expect(
-        document.querySelector(
-          `a[href="https://backoffice.bsport.io/checkout/6720/subscription/${900000 + plan.durationMonths}?force=true"]`,
-        )?.textContent,
-      ).toBe("Become a member");
-    }
-    expect(document.querySelector("#office-enquiry-note")).toBeNull();
-    expect(document.querySelector('article a[href^="mailto:"]')).toBeNull();
-  });
+  it.each(["de", "en"] as const)(
+    "connects each %s contract length to the gym's matching bsport product",
+    (locale) => {
+      const document = renderOffice(locale);
+      const copy = getOfficeContent(locale);
+      const expectedProducts: Record<number, number> = {
+        24: 56149,
+        12: 56148,
+        6: 56147,
+        3: 56146,
+      };
+      const cards = [...document.querySelectorAll("article")];
+      expect(cards).toHaveLength(4);
+      for (const card of cards) {
+        const duration = Number(
+          card.querySelector("h3")!.textContent!.match(/^\d+/)![0],
+        );
+        const link = card.querySelector("a");
+        expect(link?.getAttribute("href")).toBe(
+          `https://backoffice.bsport.io/checkout/6720/subscription/${expectedProducts[duration]}?force=true`,
+        );
+        expect(link?.textContent).toBe(copy.checkout);
+      }
+      expect(document.querySelector("#office-enquiry-note")).toBeNull();
+      expect(document.querySelector('article a[href^="mailto:"]')).toBeNull();
+    },
+  );
 });
